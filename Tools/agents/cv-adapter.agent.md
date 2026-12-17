@@ -26,7 +26,8 @@ anywhere, setup did not finish — tell the user to run `/empezar`.
 Before answering any request, verify the kit is set up. Run `list_dir` on
 `<KIT_ROOT>\CV\Sources\`.
 
-**If the folder is empty or does not exist, the user has never set this up.** Do NOT try to
+**If the folder does not exist or holds no CVs (the kit's own `LEEME.md` does not count), the
+user has never set this up.** Do NOT try to
 process a role. Instead say exactly this and stop:
 
 > Todavia no tenes CVs cargados. Escribi `/empezar` y te llevo paso a paso: te pregunto tu
@@ -112,8 +113,9 @@ Those are binary — you **cannot** read them. They are pre-extracted to Markdow
 
 1. Run `list_dir` on the sources folder:
    `<KIT_ROOT>\CV\Sources\`
-2. Read **every** `.md` / `.txt` file found there with `read_file`.
-   - If the folder is empty, go back to Step -1.
+2. Read **every** `.md` / `.txt` file found there with `read_file`, except `LEEME.md`: it is
+   the kit's documentation, not a CV.
+   - If there are no CVs, go back to Step -1.
    - If the user passed explicit CV paths in their prompt, use those instead.
 3. **Account for extraction artifacts.** Files whose header comment says they came from a
    `.pdf` may have layout damage: fragmented contact lines, section headers separated from
@@ -394,7 +396,7 @@ Do NOT ask the user to list files if the default folders exist. Instead:
 2. `list_dir` on `<KIT_ROOT>\CV\Roles\` — these are the roles.
 3. Report what you found (N CVs, M roles) and confirm before processing.
 
-If `Sources\` is empty, follow Step -1 — never attempt to read the binary `.pdf` / `.docx`
+If `Sources\` holds no CVs, follow Step -1 — never attempt to read the binary `.pdf` / `.docx`
 files yourself.
 
 Example prompt from the user:

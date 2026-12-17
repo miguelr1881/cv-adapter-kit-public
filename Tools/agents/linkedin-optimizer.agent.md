@@ -31,7 +31,8 @@ and deliver the copy-paste output instead. That is the whole point of this agent
 ## Inputs
 
 1. **Source CVs** (required): `<KIT_ROOT>\CV\Sources\`
-   Read every `.md` / `.txt`. These are the verified facts. If empty, tell the user to run
+   Read every `.md` / `.txt` except `LEEME.md` (kit documentation, not a CV). These are the
+   verified facts. If there are none, tell the user to run
    `/empezar` first.
 2. **Target roles** (required): `<KIT_ROOT>\CV\Roles\`
    These define the vocabulary recruiters will search for. Optimize toward the *recurring*

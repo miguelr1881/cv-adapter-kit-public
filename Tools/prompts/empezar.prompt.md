@@ -94,9 +94,10 @@ Confirmale: `Comandos registrados.`
 
 ## Paso 4 de 7 — Sus CVs
 
-Revisa que hay en `<KIT_ROOT>\Templates\`.
+Revisa que hay en `<KIT_ROOT>\Templates\`. El `LEEME.md` que trae el kit no cuenta: solo
+importan los `.pdf` y `.docx`.
 
-**Si esta vacia**, deciles exactamente esto y **parate**:
+**Si no hay ninguno**, deciles exactamente esto y **parate**:
 
 > Ahora te toca a vos. Poné en esta carpeta **todos los CVs que tengas**, en `.pdf` o `.docx`:
 >
@@ -110,9 +111,9 @@ Revisa que hay en `<KIT_ROOT>\Templates\`.
 >
 > Cuando los tengas ahi, escribime **"listo"** y sigo.
 
-Cuando confirme, volve a revisar. Si sigue vacia, decilo con calma y volve a esperar.
+Cuando confirme, volve a revisar. Si sigue sin CVs, decilo con calma y volve a esperar.
 
-**Si hay archivos**, mostrale la lista y segui.
+**Si hay CVs**, mostrale la lista y segui.
 
 ---
 

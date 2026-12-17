@@ -69,6 +69,14 @@ def load(config_path=_CONFIG_PATH):
 CFG = load()
 
 
+# Every folder of the kit ships a LEEME.md. It is documentation, never a CV.
+_KIT_DOCS = ('leeme.md', 'readme.md')
+
+
+def is_kit_doc(path):
+    return os.path.basename(path).lower() in _KIT_DOCS
+
+
 if __name__ == '__main__':
     for k, v in vars(CFG).items():
         print(f'{k:20} = {v}')

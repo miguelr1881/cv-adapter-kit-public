@@ -65,11 +65,12 @@ PASO 3 de 7 - Registra los comandos: le cada archivo de <KIT_ROOT>\Tools\agents\
 por la ruta real, y escribi los archivos corregidos en %APPDATA%\Code\User\prompts
 (creala si no existe). Van los .agent.md y los .prompt.md.
 
-PASO 4 de 7 - Revisa <KIT_ROOT>\Templates\. Si esta vacia, pedime que ponga ahi TODOS
+PASO 4 de 7 - Revisa <KIT_ROOT>\Templates\. El LEEME.md que trae el kit no cuenta. Si
+no hay ningun .pdf ni .docx, pedime que ponga ahi TODOS
 mis CVs en .pdf o .docx, explicandome que entre mas versiones le de mejor elige, que si
 tengo el .docx use el .docx porque de los PDF sale texto sucio, y que puedo bajar mi
 perfil de LinkedIn como PDF y ponerlo tambien. Despues PARATE y espera a que te diga
-"listo". Si ya hay archivos, mostrame la lista y segui.
+"listo". Si ya hay CVs, mostrame la lista y segui.
 
 PASO 5 de 7 - Si hay algun .docx, mostrame la lista numerada y preguntame cual me gusta
 mas DE ASPECTO para usarlo como molde visual de todos mis CVs. Puedo decir "ninguno".

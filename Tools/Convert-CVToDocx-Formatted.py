@@ -22,7 +22,7 @@ from docx.shared import Pt, RGBColor, Inches
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-from cv_config import CFG
+from cv_config import CFG, is_kit_doc
 
 # ── Configuration (from cv-config.json) ───────────────────────────────────
 TEMPLATE = CFG.docx_template
@@ -555,11 +555,12 @@ def main():
             _report_pages(export_pdfs([out]))
         return 0
 
-    # Batch mode: all *.md files under CVs root (skip Role Description.md)
+    # Batch mode: all *.md files under CVs root, except the copy of the posting
+    # (Role Description.md) and the kit's own documentation (LEEME.md)
     pattern  = os.path.join(CVS_ROOT, '**', '*.md')
     md_files = sorted(
         f for f in glob.glob(pattern, recursive=True)
-        if os.path.basename(f) != 'Role Description.md'
+        if os.path.basename(f) != 'Role Description.md' and not is_kit_doc(f)
     )
     if not md_files:
         print(f'No .md files found under: {CVS_ROOT}')

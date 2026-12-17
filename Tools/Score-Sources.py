@@ -22,7 +22,7 @@ import re
 import sys
 from collections import Counter
 
-from cv_config import CFG
+from cv_config import CFG, is_kit_doc
 
 # Palabras vacias ES/EN + ruido tipico de ofertas de empleo.
 STOPWORDS = set("""
@@ -226,7 +226,7 @@ def main():
         return 0
 
     sources = [f for f in sorted(os.listdir(CFG.sources_dir))
-               if f.lower().endswith(('.md', '.txt'))]
+               if f.lower().endswith(('.md', '.txt')) and not is_kit_doc(f)]
     if not sources:
         print(f'ERROR: no hay CVs en {CFG.sources_dir}. Ejecuta Import-SourceCVs.py.')
         return 1
@@ -238,12 +238,13 @@ def main():
 
     # Un termino que TODOS los CVs tienen no sirve para elegir entre ellos.
     # Se pondera a la baja para que el ranking refleje diferencias reales.
+    # Con un solo CV no hay nada que comparar, asi que no se rebaja nada.
     n_docs = len(sources)
     doc_freq = Counter()
     for toks in tokens_by_cv.values():
         doc_freq.update(k for k in keywords if k in toks)
     disc_weights = {
-        k: w * (0.25 if doc_freq.get(k, 0) == n_docs else 1.0)
+        k: w * (0.25 if n_docs > 1 and doc_freq.get(k, 0) == n_docs else 1.0)
         for k, w in keywords.items()
     }
 

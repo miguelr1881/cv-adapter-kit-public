@@ -13,6 +13,15 @@ No inventa nada. Solo reordena, reescribe y combina lo que ya esta en tus CVs.
 
 ---
 
+## Asi se ve el resultado
+
+![Ejemplo de CV generado por el kit con datos ficticios](docs/ejemplo-formato.png)
+
+Ejemplo generado por el propio kit con una persona ficticia: una columna, encabezados con
+regla fina, fechas a la derecha y enlaces de contacto clicables.
+
+---
+
 ## Que metes y que te da
 
 | Metes | Te da |
@@ -75,6 +84,7 @@ CV-Adapter-Kit/
 ├── EMPEZAR-AQUI.md    La guia de primer uso
 ├── .github/
 │   └── copilot-instructions.md   Lo que el agente lee solo: como guiarte y que reglas seguir
+├── docs/              Imagen de ejemplo del formato
 ├── Templates/         ← TUS CVs originales (.pdf / .docx)
 ├── CV/
 │   ├── Sources/       Tus CVs convertidos a texto (automatico)
