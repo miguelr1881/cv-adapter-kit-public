@@ -1,0 +1,27 @@
+{
+  "_comment": "Rutas del kit CV Adapter. 'cv_root' se resuelve relativo a ESTE archivo si es relativo; el resto se resuelve relativo a 'cv_root'. Puedes usar rutas absolutas o variables tipo %USERPROFILE%. El asistente de primer uso (/empezar) llena las claves marcadas como CONFIGURABLES.",
+
+  "_sources_dir": "Carpeta con TODOS tus CVs de origen ya en texto (.md/.txt). Se generan desde import_dir con Import-SourceCVs.py. El agente elige el mejor para cada oferta y toma contenido de los demas.",
+  "_import_dir": "Carpeta con tus CVs originales en .pdf / .docx. Import-SourceCVs.py los convierte a .md en sources_dir.",
+  "_original_cv": "CV base por defecto. Solo se usa si 'sources_dir' esta vacia.",
+
+  "cv_root": "../CV",
+
+  "import_dir": "../Templates",
+  "sources_dir": "Sources",
+  "original_cv": "my-cv.md",
+  "roles_dir": "Roles",
+  "output_dir": "CVs",
+
+  "_docx_template": "CONFIGURABLE. Uno de tus .docx en Templates/ que se usa como plantilla de formato (tipografia, margenes) para el Word final. Si lo dejas vacio se usa un formato limpio por defecto.",
+  "docx_template": "",
+
+  "_docx_output_name": "CONFIGURABLE. Nombre del archivo Word/PDF generado. Usa tu nombre, sin espacios ni acentos. Ejemplo: Juan_Perez_CV.docx",
+  "docx_output_name": "CV.docx",
+
+  "_export_pdf": "Si es true, ademas del .docx genera un .pdf con el mismo nombre usando Word (requiere pywin32 y Microsoft Word instalado). Ponlo en false si no tienes Word.",
+  "export_pdf": true,
+
+  "_max_pages": "Numero de paginas objetivo. El conversor avisa si el CV generado se pasa.",
+  "max_pages": 1
+}

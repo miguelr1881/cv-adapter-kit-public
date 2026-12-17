@@ -1,0 +1,7 @@
+python-docx>=1.1.0
+pypdf>=5.0.0
+pdfminer.six>=20240706
+
+# Solo Windows. Necesario para exportar el PDF usando Microsoft Word.
+# Si no tienes Word, pon "export_pdf": false en cv-config.json y podes omitirlo.
+pywin32>=306; sys_platform == "win32"
