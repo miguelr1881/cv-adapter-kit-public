@@ -2,7 +2,7 @@
 
 Bienvenido. Esto toma unos 5 minutos y se hace **una sola vez**.
 
-No necesitas saber programar. Vas a copiar un bloque de texto y pegarlo en un chat. Nada mas.
+No necesitas saber programar. Vas a escribir "hola" en un chat y contestar tres preguntas. Nada mas.
 
 ---
 
@@ -27,9 +27,14 @@ Con `Ctrl+Alt+I` se abre el chat. Arriba hay un selector de modo: **elegi `Agent
 
 Si dice `Ask` o `Edit`, cambialo. Sin modo Agent no funciona.
 
-## Paso 3 — Copia el bloque de abajo y pegalo en el chat
+## Paso 3 — Escribi "hola" en el chat
 
-Copialo **completo**, incluyendo la primera y la ultima linea.
+El agente detecta que el kit es nuevo, te explica como funciona y te ofrece configurarlo.
+Decile que si y segui con el Paso 4.
+
+**Si no reacciona asi** (por ejemplo, te contesta un saludo generico), copia el bloque de
+abajo **completo**, incluyendo la primera y la ultima linea, y pegalo en el chat. Hace
+exactamente lo mismo.
 
 ---
 
@@ -107,9 +112,12 @@ Eso es todo. En menos de un minuto tenes:
 
 - Tu CV reescrito y apuntado a esa oferta especifica
 - En Word y en PDF, de una sola pagina
-- Un reporte honesto de que requisitos de la oferta si podes respaldar y cuales no
+- Una nota de encaje de 1 a 100 y un reporte honesto de que requisitos de la oferta si podes
+  respaldar y cuales no
 
 Si preferis ser explicito, escribi `/adapt-role` y pega la oferta.
+
+¿Dudas sobre como funciona algo? Preguntale al agente en el mismo chat: conoce el kit.
 
 ---
 
@@ -120,7 +128,7 @@ Si preferis ser explicito, escribi `/adapt-role` y pega la oferta.
 | No aparecen los comandos `/adapt-role` | Recarga la ventana: `Ctrl+Shift+P` → `Reload Window` |
 | Dice que no encuentra Python | Instalalo de python.org marcando **"Add Python to PATH"**, reinicia VS Code |
 | El CV sale sin formato | Revisa que en `Templates\` haya un `.docx`, y volve a correr `/empezar` |
-| No genera el PDF | Necesitas Microsoft Word. Sin el, el `.docx` igual funciona |
+| No genera el PDF | Sin Microsoft Word, pedile al agente que use el exportador local (`Export-CV-Local.py`). El `.docx` funciona igual |
 | Quiero cambiar mi nombre o el formato | Escribi `/empezar` otra vez |
 
 Para volver a hacer la configuracion en cualquier momento: **`/empezar`**.

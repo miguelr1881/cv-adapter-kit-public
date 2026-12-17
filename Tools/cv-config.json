@@ -23,5 +23,8 @@
   "export_pdf": true,
 
   "_max_pages": "Numero de paginas objetivo. El conversor avisa si el CV generado se pasa.",
-  "max_pages": 1
+  "max_pages": 1,
+
+  "_forbidden_terms": "Opcional. Lista de textos que NUNCA deben aparecer en un CV generado (nombres internos de proyectos, correos de trabajo, codigos confidenciales). Export-CV-Local.py rechaza el PDF si encuentra alguno. Ejemplo: [\"PROYECTO-X\", \"@miempresa.com\"]",
+  "forbidden_terms": []
 }

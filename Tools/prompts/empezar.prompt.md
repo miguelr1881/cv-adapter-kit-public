@@ -118,6 +118,11 @@ Cuando confirme, volve a revisar. Si sigue vacia, decilo con calma y volve a esp
 
 ## Paso 5 de 7 — Formato del Word
 
+Antes de elegir un formato, lee `<KIT_ROOT>\.github\copilot-instructions.md` y revisa
+`docx_template` en `<KIT_ROOT>\Tools\cv-config.json`. Si ya apunta a un `.docx` que existe,
+ese es el formato aprobado: conservalo y no vuelvas a preguntar la preferencia, salvo que
+el usuario pida cambiarla. Las opciones siguientes son para un kit sin formato aprobado.
+
 Si entre los archivos hay al menos un `.docx`, preguntale:
 
 > Veo que tenes estos Word:
@@ -182,8 +187,9 @@ Deciles, corto y claro:
 > **Despues de recargar, asi lo usas:**
 >
 > Abri Copilot Chat en modo **Agent**, escribi `/adapt-role`, y pega el texto de una oferta
-> de trabajo. Nada mas. En un minuto tenes tu CV apuntado a esa oferta, en Word y PDF, mas un
-> reporte de que requisitos de la oferta si podes respaldar y cuales no.
+> de trabajo. Nada mas. En un minuto tenes tu CV apuntado a esa oferta, en Word y PDF, mas
+> una nota de encaje de 1 a 100 y un reporte de que requisitos de la oferta si podes
+> respaldar y cuales no.
 >
 > Tambien podes simplemente pegar la oferta en el chat sin escribir nada mas. Funciona igual.
 >

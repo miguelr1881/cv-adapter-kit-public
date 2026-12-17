@@ -3,6 +3,13 @@ mode: agent
 description: Procesa todas las ofertas guardadas en CV/Roles y genera un CV para cada una.
 ---
 
+Lee primero `<KIT_ROOT>\.github\copilot-instructions.md` y
+`<KIT_ROOT>\Tools\agents\cv-adapter.agent.md`.
+Si hay un formato aprobado (`docx_template` en `cv-config.json`), conservalo y adapta el
+contenido a cada oferta.
+Para CADA puesto, entrega nota de encaje 1-100 con desglose, evidencia, brechas y veredicto;
+guarda el review en `Match Report.txt` junto al CV. No lo sustituyas por el scorer lexico.
+
 Carga **todos** mis CVs de origen con `list_dir` + `read_file` desde:
 `<KIT_ROOT>\CV\Sources\`
 
@@ -30,4 +37,5 @@ Cuando termines con todas:
    `& "<KIT_ROOT>\.venv\Scripts\python.exe" "<KIT_ROOT>\Tools\Convert-CVToDocx-Formatted.py"`
 2. Si alguno salio con mas de una pagina, recortalo y vuelve a generarlo.
 3. Muestrame la tabla resumen:
-   Puesto | Empresa | CV base usado | Match % | Que fusiono | Huecos reales
+   Puesto | Empresa | Encaje /100 | Veredicto | Cobertura lexica % | CV base | Que fusiono | Brechas
+4. Incluye el review razonado de cada puesto y la validacion visual de los PDF. No solo la tabla.

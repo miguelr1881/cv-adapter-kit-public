@@ -69,6 +69,9 @@ Respect LinkedIn's real limits. Exceeding them means the text gets truncated on 
 
 ### Step 3 — Save the output
 
+If `<KIT_ROOT>\CV\LinkedIn\linkedin-profile.md` already exists, first copy it to
+`<KIT_ROOT>\CV\LinkedIn\Respaldo-{YYYY-MM-DD}\` so the previous version is never lost.
+
 Write everything to:
 `<KIT_ROOT>\CV\LinkedIn\linkedin-profile.md`
 

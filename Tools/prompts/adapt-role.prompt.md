@@ -11,6 +11,11 @@ ${input:oferta:Pega aqui el texto de la oferta, o la ruta a un archivo .txt/.md/
 
 Haz esto:
 
+0. Lee `<KIT_ROOT>\.github\copilot-instructions.md` y la guia
+   `<KIT_ROOT>\Tools\agents\cv-adapter.agent.md`.
+   Da siempre un veredicto de encaje con nota razonada de 1 a 100 y desglose por requisitos.
+   Si hay un formato aprobado (`docx_template` en `cv-config.json`), conservalo; el contenido
+   lo manda esta oferta.
 1. Deduce la **empresa** y el **titulo del puesto** del texto. Si alguno no esta claro,
    preguntame solo eso.
 2. Guarda la oferta en bruto en:
@@ -25,11 +30,14 @@ Haz esto:
 6. Genera el `.docx` y el `.pdf` ejecutando el conversor sobre ese archivo. Si el PDF sale
    con mas de una pagina, recorta contenido y vuelve a generarlo.
 
-Al terminar, dime en pocas lineas:
-- **Si me conviene aplicar o no**, y por que
-- Que CV usaste de base y con que porcentaje quedo el final
-- Que fusionaste de los otros
-- Que requisitos de la oferta **no** puedo cubrir con mi experiencia real
-- Las rutas del `.md`, el `.docx` y el `.pdf`
+Al terminar, entrega un review con suficiente profundidad para decidir:
+- **Nota de encaje del perfil: X/100**, con puntos por dimension y evidencia concreta.
+- **Si me conviene aplicar o no**, fortalezas y razones.
+- Requisitos con evidencia directa, transferible o no confirmada; brechas centrales frente a ventajas opcionales.
+- Que datos valiosos conservaste, que omitiste y por que, segun esta oferta.
+- Base utilizada y **cobertura lexica** del script, separada de la nota de encaje; ninguna de las dos es probabilidad de contratacion.
+- Rutas del `.md`, `.docx`, `.pdf` y `Match Report.txt`, validacion de una pagina, revision visual y siguiente paso.
+
+No sustituyas el review por un porcentaje de palabras clave ni lo omitas por problemas de exportacion.
 
 No inventes nada que no este en mis CVs de origen.

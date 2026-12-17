@@ -18,7 +18,7 @@ import re
 import glob
 import sys
 from docx import Document
-from docx.shared import Pt, RGBColor
+from docx.shared import Pt, RGBColor, Inches
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
@@ -65,6 +65,51 @@ def _align(pPr, val):
     pPr.append(el)
 
 
+def _bottom_border(pPr, color='1F3964', size=6):
+    """Harvard-style horizontal rule under a section header."""
+    borders = OxmlElement('w:pBdr')
+    bottom = OxmlElement('w:bottom')
+    bottom.set(qn('w:val'), 'single')
+    bottom.set(qn('w:sz'), str(size))
+    bottom.set(qn('w:space'), '2')
+    bottom.set(qn('w:color'), color)
+    borders.append(bottom)
+    pPr.append(borders)
+
+
+def _right_tab(pPr, twips):
+    """Right-aligned tab stop at the page's right margin, for Harvard date columns."""
+    tabs = OxmlElement('w:tabs')
+    tab = OxmlElement('w:tab')
+    tab.set(qn('w:val'), 'right')
+    tab.set(qn('w:pos'), str(twips))
+    tabs.append(tab)
+    pPr.append(tabs)
+
+
+def _content_width_twips(doc):
+    sec = doc.sections[0]
+    return int(sec.page_width.twips - sec.left_margin.twips - sec.right_margin.twips)
+
+
+_DATE_RE = re.compile(
+    r'^\s*(?:'
+    r'(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s*\d{4}'
+    r'|\d{4}'
+    r'|Present|Expected.*|In progress.*'
+    r')'
+    r'(?:\s*[-\u2013\u2014]\s*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s*\d{4}|\d{4}|Present|Expected \d{4}))?\s*$',
+    re.IGNORECASE)
+
+
+def _split_trailing_date(text):
+    """'Title | Company | Jan 2020 - Present' -> ('Title | Company', 'Jan 2020 - Present')"""
+    parts = [p.strip() for p in text.split(' | ')]
+    if len(parts) > 1 and _DATE_RE.match(parts[-1]):
+        return ' | '.join(parts[:-1]), parts[-1]
+    return text.strip(), ''
+
+
 def _run(para, text, bold=False, italic=False, color=None, pt=None):
     """Add a single run with formatting."""
     if not text:
@@ -95,6 +140,60 @@ def _runs_inline(para, text, color=BLACK, pt=None, bold_color=None):
             _run(para, part,                    color=color,      pt=pt)
 
 
+def _hyperlink(para, text, url, color=BLUE, pt=None):
+    """
+    Add a real clickable hyperlink run. python-docx has no API for this, so the
+    relationship and the w:hyperlink wrapper are built by hand.
+    """
+    r_id = para.part.relate_to(
+        url,
+        'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink',
+        is_external=True)
+    link = OxmlElement('w:hyperlink')
+    link.set(qn('r:id'), r_id)
+
+    run = OxmlElement('w:r')
+    rPr = OxmlElement('w:rPr')
+
+    c = OxmlElement('w:color')
+    c.set(qn('w:val'), str(color))
+    rPr.append(c)
+
+    u = OxmlElement('w:u')
+    u.set(qn('w:val'), 'single')
+    rPr.append(u)
+
+    if pt:
+        half_points = str(int(pt * 2))
+        for tag in ('w:sz', 'w:szCs'):
+            sz = OxmlElement(tag)
+            sz.set(qn('w:val'), half_points)
+            rPr.append(sz)
+
+    run.append(rPr)
+    t = OxmlElement('w:t')
+    t.set(qn('xml:space'), 'preserve')
+    t.text = text
+    run.append(t)
+    link.append(run)
+    para._p.append(link)
+
+
+def _url_for(token):
+    """Infer the target URL for a contact-line token, or None if it is not a link."""
+    token = token.strip()
+    if not token:
+        return None
+    if re.match(r'^[^@\s]+@[^@\s]+\.[^@\s]+$', token):
+        return f'mailto:{token}'
+    if re.match(r'^(https?://|www\.)', token, re.IGNORECASE):
+        return token if token.lower().startswith('http') else f'https://{token}'
+    if re.match(r'^(linkedin\.com|github\.com)/', token, re.IGNORECASE):
+        return f'https://{token}'
+    return None
+
+
+
 # ══ Paragraph builders (one per template paragraph type) ══════════════════════
 
 def p_name(doc, text):
@@ -117,14 +216,37 @@ def p_tagline(doc, text):
 
 
 def p_contact(doc, text):
-    """Contact line — 9pt, gray, centered, after=40"""
-    # Strip markdown hyperlinks: [label](url) → label
-    text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text).strip()
+    """
+    Contact line — 9pt, gray, centered, after=40.
+    Email, LinkedIn and any URL become real clickable hyperlinks.
+    """
+    # Explicit markdown links: [label](url)
+    explicit = {}
+    def _stash(m):
+        key = f'\x00{len(explicit)}\x00'
+        explicit[key] = (m.group(1), m.group(2))
+        return key
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', _stash, text).strip()
+
     p = doc.add_paragraph()
     pPr = p._p.get_or_add_pPr()
     _spacing(pPr, after=40)
     _align(pPr, 'center')
-    _run(p, text, color=GRAY, pt=9)
+
+    tokens = text.split('|')
+    for idx, token in enumerate(tokens):
+        if idx:
+            _run(p, ' | ', color=GRAY, pt=9)
+        token = token.strip()
+        if token in explicit:
+            label, url = explicit[token]
+            _hyperlink(p, label, url, pt=9)
+            continue
+        url = _url_for(token)
+        if url:
+            _hyperlink(p, token, url, pt=9)
+        else:
+            _run(p, token, color=GRAY, pt=9)
 
 
 def p_empty(doc):
@@ -133,11 +255,17 @@ def p_empty(doc):
 
 
 def p_section(doc, text):
-    """Section header — bold, dark-blue, before=120/after=40/line=240"""
+    """Section header — bold, dark-blue, letter-spaced, with a Harvard-style rule under it."""
     p = doc.add_paragraph()
     pPr = p._p.get_or_add_pPr()
-    _spacing(pPr, before=120, after=40, line=240)
-    _run(p, text.upper(), bold=True, color=BLUE)
+    _spacing(pPr, before=140, after=60, line=240)
+    _bottom_border(pPr)
+    r = _run(p, text.upper(), bold=True, color=BLUE)
+    # Slight letter spacing reads as small-caps section titles do on the Harvard sheet.
+    rPr = r._element.get_or_add_rPr()
+    sp = OxmlElement('w:spacing')
+    sp.set(qn('w:val'), '16')
+    rPr.append(sp)
 
 
 def p_body(doc, text):
@@ -158,20 +286,24 @@ def p_body(doc, text):
 
 def p_subsection(doc, text):
     """
-    Job title / Project name line.
-    Format: bold-blue 10.5pt  +  gray 10pt (everything after first ' | ')
-    Matches template para[19] and para[28].
+    Job title / Project name line, Harvard style.
+    Format: bold-blue title + gray employer, with the date pushed to the right margin.
     """
     text = re.sub(r'\*\*(.+?)\*\*', r'\1', text).strip()
-    parts = text.split(' | ', 1)
+    head, date = _split_trailing_date(text)
+    parts = head.split(' | ', 1)
     bold_txt = parts[0].strip()
     gray_txt = (' | ' + parts[1].strip()) if len(parts) > 1 else ''
     p = doc.add_paragraph()
     pPr = p._p.get_or_add_pPr()
-    _spacing(pPr, before=60, after=20)
+    _spacing(pPr, before=80, after=20)
+    if date:
+        _right_tab(pPr, _content_width_twips(doc))
     _run(p, bold_txt, bold=True, color=BLUE, pt=10.5)
     if gray_txt:
         _run(p, gray_txt, color=GRAY, pt=10)
+    if date:
+        _run(p, '\t' + date, bold=True, color=GRAY, pt=9.5)
 
 
 def p_skill(doc, text):
@@ -211,18 +343,22 @@ def p_bullet(doc, text):
 def p_edu_degree(doc, text):
     """
     Education degree line: **Degree** | Institution | Date
-    Same format as p_subsection.  Matches template para[8].
+    Same Harvard treatment as p_subsection: date pinned to the right margin.
     """
     m = re.match(r'\*\*(.+?)\*\*(.*)', text.strip())
     if m:
         bold_txt = m.group(1).strip()
-        gray_txt = m.group(2).strip()
+        rest, date = _split_trailing_date(m.group(2).strip())
         p = doc.add_paragraph()
         pPr = p._p.get_or_add_pPr()
-        _spacing(pPr, before=60, after=20)
+        _spacing(pPr, before=80, after=20)
+        if date:
+            _right_tab(pPr, _content_width_twips(doc))
         _run(p, bold_txt, bold=True, color=BLUE, pt=10.5)
-        if gray_txt:
-            _run(p, gray_txt, color=GRAY, pt=10)
+        if rest:
+            _run(p, rest, color=GRAY, pt=10)
+        if date:
+            _run(p, '\t' + date, bold=True, color=GRAY, pt=9.5)
     else:
         p_body(doc, text)
 
@@ -245,6 +381,13 @@ def convert(md_path, template_path, out_path):
 
     # Start from the template — inherits all styles, page layout, themes, List Bullet def
     doc = Document(template_path)
+
+    # Without a user template, Word's defaults (1.25" side margins) waste a third of
+    # the width and push a one-page CV onto two. Use compact CV margins instead.
+    if template_path is None:
+        for sec in doc.sections:
+            sec.top_margin = sec.bottom_margin = Inches(0.5)
+            sec.left_margin = sec.right_margin = Inches(0.6)
 
     # Clear body content while preserving section properties (page size/margins)
     body = doc.element.body
